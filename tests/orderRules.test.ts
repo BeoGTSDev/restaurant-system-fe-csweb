@@ -7,7 +7,7 @@ import {
   isSessionExpired,
   isVisibleMenuProduct,
   menuAvailabilityRank
-} from "../app/orderRules.ts";
+} from "../features/customer-order/orderRules.ts";
 
 test("uses the customer-facing dish name when one is configured", () => {
   assert.equal(displayProductName({ name: "P-Internal", displayName: "Pumpkin Risotto", status: "In Stock" }), "Pumpkin Risotto");

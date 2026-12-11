@@ -2,7 +2,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./theme.css";
-import { ThemeProvider } from "./ThemeProvider";
+import { ThemeProvider } from "../components/theme/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Maison Lucas · Order at your table",
