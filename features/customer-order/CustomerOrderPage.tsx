@@ -5,6 +5,7 @@ import type { Language } from "./i18n";
 import { displayProductName, formatMoney, isVisibleMenuProduct, menuAvailabilityRank } from "./orderRules";
 import { languages, copy, uiCopy } from "./copy";
 import { customerRequest } from "./api";
+import { resolveImageUrl } from "../../config/api";
 import type { Category, Product, Table, CartItem, SePayPayment, CustomerOrder, BillSnapshot } from "./types";
 import ThemeSwitcher from "../../components/theme/ThemeSwitcher";
 import Icon from "./components/Icon";
@@ -75,7 +76,7 @@ export default function Home() {
       const [productJson, categoryJson] = await Promise.all([
         productResponse.json(), categoryResponse.json(),
       ]);
-      setProducts(productJson.data || []);
+      setProducts((productJson.data || []).map((product: Product) => ({ ...product, imageUrl: resolveImageUrl(product.imageUrl) })));
       setCategories(categoryJson.data || []);
     } catch {
       notify("Could not connect to the restaurant server.", true);
